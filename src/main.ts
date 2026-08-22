@@ -1,22 +1,45 @@
 import { invoke } from "@tauri-apps/api/core";
 
-let greetInputEl: HTMLInputElement | null;
-let greetMsgEl: HTMLElement | null;
+let editorEl: HTMLTextAreaElement | null;
+let filePathEl: HTMLElement | null;
 
-async function greet() {
-  if (greetMsgEl && greetInputEl) {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    greetMsgEl.textContent = await invoke("greet", {
-      name: greetInputEl.value,
-    });
+function setPath(path: string | null) {
+  if (filePathEl) {
+    filePathEl.textContent = path ?? "Untitled";
   }
 }
 
-window.addEventListener("DOMContentLoaded", () => {
-  greetInputEl = document.querySelector("#greet-input");
-  greetMsgEl = document.querySelector("#greet-msg");
-  document.querySelector("#greet-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    greet();
+async function openFile() {
+  const result = await invoke<[string, string] | null>("open_file");
+  if (result && editorEl) {
+    setPath(result[0]);
+    editorEl.value = result[1];
+  }
+}
+
+async function saveFile() {
+  if (!editorEl) return;
+  const path = await invoke<string | null>("save_file", {
+    contents: editorEl.value,
   });
+  if (path) {
+    setPath(path);
+  }
+}
+
+window.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "o") {
+    e.preventDefault();
+    openFile();
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+    e.preventDefault();
+    saveFile();
+  }
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  editorEl = document.querySelector("#editor");
+  filePathEl = document.querySelector("#file-path");
+  document.querySelector("#open-btn")?.addEventListener("click", openFile);
+  document.querySelector("#save-btn")?.addEventListener("click", saveFile);
 });
