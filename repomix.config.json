@@ -1,0 +1,22 @@
+{
+  "$schema": "https://repomix.com/schemas/latest/schema.json",
+  "include": [],
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "dist/",
+      "node_modules/",
+      "src-tauri/target/",
+      ".direnv/",
+      ".pkgconfig/",
+      "*.lock",
+      "package-lock.json"
+    ]
+  },
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml",
+    "compress": true
+  }
+}

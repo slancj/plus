@@ -4,16 +4,27 @@
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="/src/styles.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Text Editor</title>
+    <title>Untitled — Text Editor</title>
     <script type="module" src="/src/main.ts" defer></script>
   </head>
 
   <body>
     <div id="toolbar">
-      <button id="open-btn">Open</button>
-      <button id="save-btn">Save</button>
+      <button id="new-btn" title="New (Ctrl+N)">New</button>
+      <button id="open-btn" title="Open (Ctrl+O)">Open</button>
+      <div class="separator"></div>
+      <button id="save-btn" title="Save (Ctrl+S)">Save</button>
+      <button id="save-as-btn" title="Save As (Ctrl+Shift+S)">Save As</button>
+      <div class="separator"></div>
+      <button id="zoom-out-btn" title="Zoom Out (Ctrl+-)">A−</button>
+      <button id="zoom-in-btn" title="Zoom In (Ctrl+=)">A+</button>
+      <button id="wrap-btn" title="Toggle Word Wrap">Wrap: On</button>
       <span id="file-path">Untitled</span>
     </div>
-    <textarea id="editor" spellcheck="false"></textarea>
+    <div id="editor"></div>
+    <div id="status-bar">
+      <span id="status-pos">Ln 1, Col 1</span>
+      <span id="status-counts">0 chars · 0 words</span>
+    </div>
   </body>
 </html>
